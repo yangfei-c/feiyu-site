@@ -69,31 +69,38 @@
     <a class="back" href="/">← 返回飞羽主页 (feiyu.page)</a>
     <article>
       <h1>隐私政策（Privacy Policy）</h1>
-      <p class="updated">生效日期：2026 年 11 月 19 日 · 适用于飞羽系列 Chrome 扩展（飞羽 · 学术论文助手、飞羽 · B站学习助手）及飞羽相关工具</p>
+      <p class="updated">生效日期：2026 年 11 月 28 日 · 适用于飞羽系列 Chrome 扩展（飞羽 · 学术论文助手、飞羽 · B站学习助手）及飞羽 · 桌面 AI 助手等相关工具</p>
 
-      <p>飞羽（Feiyu）尊重您的隐私，所有产品均坚持“最小权限、尽量本地运行”的原则。本隐私政策说明我们的浏览器扩展及相关工具如何处理您的数据。</p>
+      <p>飞羽（Feiyu）尊重您的隐私，所有产品均坚持“最小权限、尽量本地运行”的原则。本隐私政策说明我们的浏览器扩展及桌面工具如何处理您的数据。</p>
 
       <h2>1. 我们不会收集的数据</h2>
       <ul>
         <li>我们<strong>不会</strong>收集、出售、出租或交易您的个人身份信息、日常浏览历史或账号密码。</li>
-        <li>我们<strong>不会</strong>在扩展中植入任何第三方广告追踪器或商业统计脚本。</li>
+        <li>我们<strong>不会</strong>在产品中植入任何第三方广告追踪器或商业统计脚本。</li>
       </ul>
 
       <h2>2. 本地存储与 API 密钥安全</h2>
-      <p>您的偏好设置、自定义提示词以及第三方 AI 服务的 API Key 仅保存在您自己浏览器的本地存储（<code>chrome.storage</code>）中，飞羽服务器不会读取或保存您的 API 密钥。</p>
+      <ul>
+        <li><strong>浏览器扩展</strong>：您的模型配置、API Key、已读论文记录与视频学习笔记仅保存在您当前浏览器的本地存储（<code>chrome.storage.local</code>）中，飞羽服务器不会读取或保存这些数据。</li>
+        <li><strong>桌面 AI 助手</strong>：您的 API Key 通过 Windows 系统级加密能力（DPAPI / <code>safeStorage</code>）加密保存在本机配置目录中，不会上传至飞羽服务器；对话上下文仅保留在本次运行内存中，清空或退出即释放。</li>
+      </ul>
 
-      <h2>3. 由用户主动触发的网页内容与 AI 请求</h2>
-      <p>仅当您主动点击功能按钮（例如总结视频字幕、翻译论文段落或截图提问）时，当前页面中与该操作相关的文本或截图才会直接从您的浏览器发送至您自行配置的 AI 模型服务商（如 DeepSeek 或 Google Gemini），并受对应服务商的隐私政策约束。</p>
+      <h2>3. 由用户主动触发的内容读取与 AI 请求</h2>
+      <ul>
+        <li><strong>AI 模型请求</strong>：仅当您主动点击功能按钮（例如生成论文导读、翻译段落、总结视频或点击发送桌面提问）时，本次操作所需的文本、粘贴图片或主动截取的窗口画面才会直接发送至您自行配置的模型服务商（DeepSeek、OpenAI 或自定义兼容接口），并受对应服务商的隐私政策约束。</li>
+        <li><strong>B 站登录态说明</strong>：「飞羽 · B站学习助手」仅在您打开 B 站视频页并主动触发功能时，复用浏览器当前的 B 站登录态向 B 站官方接口（<code>api.bilibili.com</code>、<code>aisubtitle.hdslb.com</code>）读取当前视频的字幕与热门评论，不会读取或上传您的 Cookie 与账号信息。</li>
+      </ul>
 
       <h2>4. 扩展权限说明</h2>
       <ul>
-        <li><code>storage</code>：用于在浏览器本地保存您的配置与偏好设置。</li>
-        <li><code>activeTab</code> / 指定站点权限：仅在您主动触发扩展功能时，读取当前受支持学术或视频页面的内容。</li>
-        <li><code>contextMenus</code>：用于在网页右键菜单中提供划词翻译与快捷提问入口。</li>
+        <li><code>storage</code>：用于在浏览器本地保存您的模型配置、已读论文记录与视频学习笔记。</li>
+        <li><strong>站点主机权限（<code>host_permissions</code>）</strong>：严格限定在受支持的学术网站（arXiv、ar5iv、ScienceDirect）、B 站视频及字幕接口与内置模型服务商接口（DeepSeek、OpenAI），用于读取受支持页面内容与发起 AI 请求。</li>
+        <li><strong>可选主机权限（<code>optional_host_permissions</code>）</strong>：仅当您在设置中填写「自定义接口」并主动授权时，才会申请对应 HTTPS 域名的网络访问权限。</li>
+        <li><code>contextMenus</code>（学术论文助手）：用于在受支持论文页面的右键菜单中提供划词翻译与 AI 问答入口。</li>
       </ul>
 
       <h2>5. 主动反馈信息</h2>
-      <p>若您通过产品内置的反馈入口主动提交问题或建议，系统仅会发送您填写的反馈文本及基础扩展版本号，以便我们定位并修复问题。</p>
+      <p>若您通过扩展内置的「问题反馈」入口主动点击「发送反馈」，系统仅会发送您填写的反馈内容、选填联系方式、扩展版本号与当前页面地址，以便我们定位并修复问题。</p>
 
       <h2>6. 联系我们</h2>
       <p>如对本隐私政策或数据处理方式有任何疑问，请通过邮件联系我们：<a href="mailto:support@feiyu.page">support@feiyu.page</a>。</p>

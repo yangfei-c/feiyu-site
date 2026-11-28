@@ -194,6 +194,8 @@ function bindTooltip(target, content, tap = false) {
   if (tap) target.addEventListener("click", () => showTooltip(target, content));
 }
 
+const productSlideIndex = new Map(picks.map((button, i) => [button.dataset.slide, i]));
+
 for (const entry of techData) {
   const [id, icon, , , , , [col, row], [narrowCol, narrowRow]] = entry;
   const node = document.createElement(id === "wzry" ? "a" : "button");
@@ -214,6 +216,12 @@ for (const entry of techData) {
   image.height = 25;
   node.append(image);
   bindTooltip(node, () => techLabel(entry), id !== "wzry");
+  if (id !== "wzry" && productSlideIndex.has(id)) {
+    node.addEventListener("click", () => {
+      showSlide(productSlideIndex.get(id));
+      carousel.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "nearest" });
+    });
+  }
   nodes.set(id, node);
   network.append(node);
 }
